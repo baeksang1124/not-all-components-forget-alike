@@ -1,0 +1,80 @@
+{
+  "seed42": {
+    "baseline": {
+      "Wiki": 28.85,
+      "Law": 11.08,
+      "Math": 14.24,
+      "Patent": 2.58,
+      "ArXiv": 15.62,
+      "PubMed": 11.99
+    },
+    "q_rollback": {
+      "Wiki": 28.82,
+      "Law": 11.21,
+      "Math": 14.19,
+      "Patent": 2.8,
+      "ArXiv": 15.82,
+      "PubMed": 12.06
+    },
+    "k_rollback": {
+      "Wiki": 29.01,
+      "Law": 11.16,
+      "Math": 14.2,
+      "Patent": 2.66,
+      "ArXiv": 15.93,
+      "PubMed": 12.0
+    }
+  },
+  "seed1": {
+    "baseline": {
+      "Wiki": 29.0,
+      "Law": 10.97,
+      "Math": 14.31,
+      "Patent": 2.52,
+      "ArXiv": 15.42,
+      "PubMed": 11.98
+    },
+    "q_rollback": {
+      "Wiki": 28.99,
+      "Law": 11.11,
+      "Math": 14.31,
+      "Patent": 2.74,
+      "ArXiv": 15.51,
+      "PubMed": 12.04
+    },
+    "k_rollback": {
+      "Wiki": 29.18,
+      "Law": 11.08,
+      "Math": 14.28,
+      "Patent": 2.59,
+      "ArXiv": 15.87,
+      "PubMed": 11.99
+    }
+  },
+  "seed7": {
+    "baseline": {
+      "Wiki": 29.09,
+      "Law": 11.16,
+      "Math": 14.27,
+      "Patent": 2.62,
+      "ArXiv": 15.55,
+      "PubMed": 11.96
+    },
+    "q_rollback": {
+      "Wiki": 29.08,
+      "Law": 11.32,
+      "Math": 14.24,
+      "Patent": 2.79,
+      "ArXiv": 15.7,
+      "PubMed": 12.02
+    },
+    "k_rollback": {
+      "Wiki": 29.46,
+      "Law": 11.24,
+      "Math": 14.23,
+      "Patent": 2.71,
+      "ArXiv": 15.94,
+      "PubMed": 11.98
+    }
+  }
+}

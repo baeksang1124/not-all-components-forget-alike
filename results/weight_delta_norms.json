@@ -1,0 +1,155 @@
+{
+  "seed42": {
+    "Q": {
+      "total_l2": 109.0485,
+      "mean_per_tensor": 19.1599,
+      "n_tensors": 32,
+      "n_params": 29491200,
+      "normalized_l2": 0.02008
+    },
+    "K": {
+      "total_l2": 60.7231,
+      "mean_per_tensor": 10.6462,
+      "n_tensors": 32,
+      "n_params": 9830400,
+      "normalized_l2": 0.019367
+    },
+    "V": {
+      "total_l2": 56.9404,
+      "mean_per_tensor": 10.0105,
+      "n_tensors": 32,
+      "n_params": 9830400,
+      "normalized_l2": 0.018161
+    },
+    "O": {
+      "total_l2": 100.2397,
+      "mean_per_tensor": 17.6932,
+      "n_tensors": 32,
+      "n_params": 29491200,
+      "normalized_l2": 0.018458
+    },
+    "MLP": {
+      "total_l2": 284.5702,
+      "mean_per_tensor": 28.9969,
+      "n_tensors": 96,
+      "n_params": 235929600,
+      "normalized_l2": 0.018527
+    },
+    "LayerNorm": {
+      "total_l2": 0.696,
+      "mean_per_tensor": 0.0716,
+      "n_tensors": 65,
+      "n_params": 62400,
+      "normalized_l2": 0.002786
+    },
+    "Embed": {
+      "total_l2": 391.7931,
+      "mean_per_tensor": 277.0396,
+      "n_tensors": 2,
+      "n_params": 94371840,
+      "normalized_l2": 0.040331
+    }
+  },
+  "seed1": {
+    "Q": {
+      "total_l2": 109.1186,
+      "mean_per_tensor": 19.1715,
+      "n_tensors": 32,
+      "n_params": 29491200,
+      "normalized_l2": 0.020093
+    },
+    "K": {
+      "total_l2": 60.7634,
+      "mean_per_tensor": 10.6519,
+      "n_tensors": 32,
+      "n_params": 9830400,
+      "normalized_l2": 0.01938
+    },
+    "V": {
+      "total_l2": 57.0937,
+      "mean_per_tensor": 10.0352,
+      "n_tensors": 32,
+      "n_params": 9830400,
+      "normalized_l2": 0.01821
+    },
+    "O": {
+      "total_l2": 100.4376,
+      "mean_per_tensor": 17.7279,
+      "n_tensors": 32,
+      "n_params": 29491200,
+      "normalized_l2": 0.018495
+    },
+    "MLP": {
+      "total_l2": 284.6545,
+      "mean_per_tensor": 29.0052,
+      "n_tensors": 96,
+      "n_params": 235929600,
+      "normalized_l2": 0.018532
+    },
+    "LayerNorm": {
+      "total_l2": 0.6912,
+      "mean_per_tensor": 0.0712,
+      "n_tensors": 65,
+      "n_params": 62400,
+      "normalized_l2": 0.002767
+    },
+    "Embed": {
+      "total_l2": 392.121,
+      "mean_per_tensor": 277.2714,
+      "n_tensors": 2,
+      "n_params": 94371840,
+      "normalized_l2": 0.040364
+    }
+  },
+  "seed7": {
+    "Q": {
+      "total_l2": 109.0369,
+      "mean_per_tensor": 19.155,
+      "n_tensors": 32,
+      "n_params": 29491200,
+      "normalized_l2": 0.020078
+    },
+    "K": {
+      "total_l2": 60.7681,
+      "mean_per_tensor": 10.6504,
+      "n_tensors": 32,
+      "n_params": 9830400,
+      "normalized_l2": 0.019382
+    },
+    "V": {
+      "total_l2": 56.8768,
+      "mean_per_tensor": 9.998,
+      "n_tensors": 32,
+      "n_params": 9830400,
+      "normalized_l2": 0.018141
+    },
+    "O": {
+      "total_l2": 100.1032,
+      "mean_per_tensor": 17.6685,
+      "n_tensors": 32,
+      "n_params": 29491200,
+      "normalized_l2": 0.018433
+    },
+    "MLP": {
+      "total_l2": 284.6154,
+      "mean_per_tensor": 29.0006,
+      "n_tensors": 96,
+      "n_params": 235929600,
+      "normalized_l2": 0.01853
+    },
+    "LayerNorm": {
+      "total_l2": 0.7039,
+      "mean_per_tensor": 0.0722,
+      "n_tensors": 65,
+      "n_params": 62400,
+      "normalized_l2": 0.002818
+    },
+    "Embed": {
+      "total_l2": 391.6778,
+      "mean_per_tensor": 276.958,
+      "n_tensors": 2,
+      "n_params": 94371840,
+      "normalized_l2": 0.040319
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "seed42": {
+    "baseline": {
+      "Wiki": 28.85,
+      "Law": 11.08,
+      "Math": 14.24,
+      "Patent": 2.58,
+      "ArXiv": 15.62,
+      "PubMed": 11.99
+    },
+    "mlp_full": {
+      "Wiki": 22.73,
+      "Law": 31.98,
+      "Math": 28.47,
+      "Patent": 22.75,
+      "ArXiv": 34.98,
+      "PubMed": 26.14
+    },
+    "gate_only": {
+      "Wiki": 26.25,
+      "Law": 12.26,
+      "Math": 14.15,
+      "Patent": 3.55,
+      "ArXiv": 17.23,
+      "PubMed": 12.47
+    },
+    "up_only": {
+      "Wiki": 27.93,
+      "Law": 12.8,
+      "Math": 16.79,
+      "Patent": 3.89,
+      "ArXiv": 19.27,
+      "PubMed": 13.79
+    },
+    "down_only": {
+      "Wiki": 20.64,
+      "Law": 13.6,
+      "Math": 17.19,
+      "Patent": 4.34,
+      "ArXiv": 17.14,
+      "PubMed": 14.87
+    }
+  },
+  "seed1": {
+    "baseline": {
+      "Wiki": 29.0,
+      "Law": 10.97,
+      "Math": 14.31,
+      "Patent": 2.52,
+      "ArXiv": 15.42,
+      "PubMed": 11.98
+    },
+    "mlp_full": {
+      "Wiki": 22.65,
+      "Law": 32.18,
+      "Math": 28.29,
+      "Patent": 21.93,
+      "ArXiv": 35.38,
+      "PubMed": 26.28
+    },
+    "gate_only": {
+      "Wiki": 26.61,
+      "Law": 12.16,
+      "Math": 14.2,
+      "Patent": 3.39,
+      "ArXiv": 16.85,
+      "PubMed": 12.45
+    },
+    "up_only": {
+      "Wiki": 28.1,
+      "Law": 12.82,
+      "Math": 16.85,
+      "Patent": 3.65,
+      "ArXiv": 18.94,
+      "PubMed": 13.79
+    },
+    "down_only": {
+      "Wiki": 20.57,
+      "Law": 13.5,
+      "Math": 17.2,
+      "Patent": 4.09,
+      "ArXiv": 16.7,
+      "PubMed": 14.87
+    }
+  },
+  "seed7": {
+    "baseline": {
+      "Wiki": 29.09,
+      "Law": 11.16,
+      "Math": 14.27,
+      "Patent": 2.62,
+      "ArXiv": 15.55,
+      "PubMed": 11.96
+    },
+    "mlp_full": {
+      "Wiki": 22.7,
+      "Law": 31.29,
+      "Math": 27.9,
+      "Patent": 21.72,
+      "ArXiv": 35.9,
+      "PubMed": 25.92
+    },
+    "gate_only": {
+      "Wiki": 26.75,
+      "Law": 12.35,
+      "Math": 14.18,
+      "Patent": 3.59,
+      "ArXiv": 17.16,
+      "PubMed": 12.44
+    },
+    "up_only": {
+      "Wiki": 28.64,
+      "Law": 12.92,
+      "Math": 16.83,
+      "Patent": 3.92,
+      "ArXiv": 19.21,
+      "PubMed": 13.8
+    },
+    "down_only": {
+      "Wiki": 20.72,
+      "Law": 13.53,
+      "Math": 17.05,
+      "Patent": 4.38,
+      "ArXiv": 16.9,
+      "PubMed": 14.75
+    }
+  }
+}

@@ -1,0 +1,12 @@
+=== 1.7B 3-seed (shuffle ON) — 끝점 PubMed boundary, Wiki PPL ===
+
+seed  baseline    freeze        Δ    rel %
+--------------------------------------------
+  42    56.335    47.568   -8.767  +15.56%
+   1    54.246    42.759  -11.487  +21.18%
+   7    51.529    39.197  -12.331  +23.93%
+
+  baseline mean ± std : 54.037 ± 1.968
+  freeze   mean ± std : 43.175 ± 3.430
+  Δ        mean ± std : -10.862 ± 1.521
+  rel red. mean ± std : 20.22% ± 3.48%

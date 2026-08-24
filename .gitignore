@@ -1,0 +1,24 @@
+# Run artifacts and data (see cpt_env.py / README "Configuration")
+experiments/
+outputs/
+data/
+
+# Checkpoints and large binaries, wherever they land
+*.pt
+*.bin
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Tooling session state (must never be published)
+.omc/

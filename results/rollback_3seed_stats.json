@@ -1,0 +1,101 @@
+{
+  "Original": {
+    "per_seed": {
+      "seed42": 26.77,
+      "seed1": 27.15,
+      "seed7": 27.09
+    },
+    "mean": 27.0,
+    "std": 0.2,
+    "diff_from_original": 0.0,
+    "p_value": 1.0
+  },
+  "Q only": {
+    "per_seed": {
+      "seed42": 26.87,
+      "seed1": 27.26,
+      "seed7": 27.24
+    },
+    "mean": 27.12,
+    "std": 0.22,
+    "diff_from_original": 0.12,
+    "p_value": 0.0158
+  },
+  "K only": {
+    "per_seed": {
+      "seed42": 26.99,
+      "seed1": 27.39,
+      "seed7": 27.55
+    },
+    "mean": 27.31,
+    "std": 0.29,
+    "diff_from_original": 0.31,
+    "p_value": 0.0575
+  },
+  "V only": {
+    "per_seed": {
+      "seed42": 24.38,
+      "seed1": 24.29,
+      "seed7": 24.31
+    },
+    "mean": 24.33,
+    "std": 0.05,
+    "diff_from_original": -2.68,
+    "p_value": 0.0029
+  },
+  "O only": {
+    "per_seed": {
+      "seed42": 23.84,
+      "seed1": 23.93,
+      "seed7": 24.0
+    },
+    "mean": 23.92,
+    "std": 0.08,
+    "diff_from_original": -3.08,
+    "p_value": 0.0007
+  },
+  "Q+K": {
+    "per_seed": {
+      "seed42": 27.12,
+      "seed1": 27.52,
+      "seed7": 27.68
+    },
+    "mean": 27.44,
+    "std": 0.29,
+    "diff_from_original": 0.44,
+    "p_value": 0.0296
+  },
+  "V+O": {
+    "per_seed": {
+      "seed42": 22.4,
+      "seed1": 22.37,
+      "seed7": 22.47
+    },
+    "mean": 22.41,
+    "std": 0.05,
+    "diff_from_original": -4.59,
+    "p_value": 0.0007
+  },
+  "All-MLP": {
+    "per_seed": {
+      "seed42": 22.79,
+      "seed1": 22.68,
+      "seed7": 22.78
+    },
+    "mean": 22.75,
+    "std": 0.06,
+    "diff_from_original": -4.25,
+    "p_value": 0.0011
+  },
+  "All-Attn": {
+    "per_seed": {
+      "seed42": 22.35,
+      "seed1": 22.31,
+      "seed7": 22.49
+    },
+    "mean": 22.38,
+    "std": 0.09,
+    "diff_from_original": -4.62,
+    "p_value": 0.0007
+  }
+}

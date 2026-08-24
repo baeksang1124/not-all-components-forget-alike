@@ -1,0 +1,18 @@
+# Versions below are the ones the paper's experiments were run with.
+# Install a torch build matching your CUDA version, e.g. for CUDA 11.8:
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu118
+
+torch==2.6.0
+transformers==4.57.1
+datasets==2.17.1
+accelerate==1.11.0
+numpy==1.24.3
+scipy==1.11.3
+tqdm==4.67.1
+matplotlib==3.8.0
+
+# LoRA regime (Appendix I) -- only imported when SMOLLM_USE_LORA=1
+peft==0.17.1
+
+# Downstream zero-shot / MMLU evaluation (Section 4.7, Appendix F)
+lm_eval==0.4.11
