@@ -1,20 +1,25 @@
-"""
-R1 follow-up (ARR rebuttal): MLP gate/up/down decomposed rollback.
+"""MLP sub-component rollback: gate_proj / up_proj / down_proj, separately.
 
-Question (Reviewer 1): "What is your justification about considering MLP as a
-block not separate components?"
+The paper treats the MLP as a single block, on the grounds that its three
+matrices are coupled through the nonlinearity and lack the established
+functional decomposition that QK/OV provides for attention. This script tests
+that choice empirically, rolling each MLP matrix back to the Wiki-end
+checkpoint on its own and comparing against full-MLP and V/O rollback.
 
-Pre-registered decision rule (defense_plan 2026-07-10):
-- A: all sub-components entangled (partial Wiki recovery + real new-domain
-     damage) -> block treatment justified, add to R1 response.
-- B1: down_proj closer to V/O-like but with clear new-domain damage ->
-     write-path narrative extension, spinnable.
-- B2: down_proj selective recovery with ~0 damage -> hold for revision,
-     keep conceptual answer in R1 response.
+The possible outcomes were categorised before running:
+  A   every sub-component is entangled (partial Wiki recovery accompanied by
+      real new-domain damage) -> treating MLP as one block is justified
+  B1  down_proj behaves more like V/O but still damages new domains -> the
+      residual-stream write-path account extends from o_proj to down_proj
+  B2  down_proj recovers selectively with no new-domain damage -> the claim
+      that damage-free separation occurs only at V/O would need qualifying
 
-Conditions per seed: baseline / mlp_full (sanity: paper Wiki -6.29, new domains
-+14~+21) / gate_only / up_only / down_only, all rolled back to Wiki-end.
-Protocol identical to compute_vo_rollback_all_domains_v2.py. Eval-only.
+Conditions per seed: baseline / mlp_full (also a sanity check, since the paper
+reports -6.29 Wiki and +14 to +21 new-domain damage for full-MLP rollback) /
+gate_only / up_only / down_only. Protocol identical to
+compute_vo_rollback_all_domains_v2.py. Evaluation only, no training.
+
+Results are reported in Appendix K; the observed outcome was B1.
 """
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))

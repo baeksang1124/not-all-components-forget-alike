@@ -15,8 +15,10 @@ else:
     from .phase2_common import env_bool, env_float, env_int, env_int_list, resolve_cache_dir
 
 
-DEFAULT_CACHE_DIR = str(Path(__file__).resolve().parents[2] / "datasets" / "hf_cache")
-DEFAULT_RAW_DATA_ROOT = str(Path(__file__).resolve().parents[2] / "datasets" / "raw")
+# Fallbacks used only when SMOLLM_CACHE_DIR / SMOLLM_RAW_DATA_ROOT are unset.
+# cpt_env.setup() normally sets both from CPT_CACHE_DIR / CPT_RAW_DATA_ROOT.
+DEFAULT_CACHE_DIR = str(Path(__file__).resolve().parents[1] / "data" / "hf_cache")
+DEFAULT_RAW_DATA_ROOT = str(Path(__file__).resolve().parents[1] / "data" / "raw")
 
 
 @dataclass

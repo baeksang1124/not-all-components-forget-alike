@@ -1,16 +1,18 @@
 """
-R1 control experiment (ARR rebuttal): V/O rollback to ORIGINAL pretrained weights
-vs. Wiki-end checkpoint rollback.
+V/O rollback to the ORIGINAL pretrained weights, vs. to the Wiki-end checkpoint.
 
-Question (Reviewer 1): "Did you try original weights for 'weight rollback'
-instead of Wiki-end checkpoints?"
+The paper's rollback experiments use the Wiki-end checkpoint as the reference
+state. This script asks what happens with the original pretrained weights as
+the reference instead, which separates restoration of learned content from
+removal of accumulated drift.
 
 H1 (paper claim): recovery = restoration of Wiki-specific content acquired
     during CPT -> orig rollback should recover much less than Wiki-end.
 H2 (alternative): recovery = removal of generic drift -> orig ~ Wiki-end.
 
-Protocol identical to paper/scripts/compute_vo_rollback_all_domains_v2.py
-(same eval sets, same ckpts, same compute_ppl) with one added condition.
+Protocol identical to compute_vo_rollback_all_domains_v2.py (same eval sets,
+same checkpoints, same compute_ppl) with one added condition.
+Reported in Appendix J.2.
 """
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))

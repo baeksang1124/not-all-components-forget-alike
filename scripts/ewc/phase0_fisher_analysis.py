@@ -1,6 +1,7 @@
 """Phase 0 — Fisher Information distribution analysis at Wiki-end ckpt.
 
-Plan: 2026-05-13/ewc_experiment_plan_v9.md §66-122.
+Estimates the diagonal Fisher information used by the EWC variants in
+Appendix E, and reports how it is distributed across components and layers.
 
 Steps:
 1. Load SmolLM2-360M Wiki-end ckpt (seed=42).

@@ -23,7 +23,7 @@ Usage:
   CUDA_VISIBLE_DEVICES=1 conda run -n bsy_fin python activation_patch_vo.py \
       --seed 42 --direction forward --component vo --layers all
 
-Outputs JSON to 2026-05-12/results/.
+Outputs JSON to $CPT_OUTPUT_DIR/results/ (see cpt_env.py).
 """
 import argparse
 import json

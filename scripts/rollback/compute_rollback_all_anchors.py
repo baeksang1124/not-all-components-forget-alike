@@ -1,17 +1,18 @@
 """
-R2 control experiment (ARR rebuttal): per-domain-anchor rollback.
+Per-domain-anchor rollback control.
 
-Question (Reviewer 2, W1): Wiki is the primary prior-domain anchor; do Law/Math/
-Patent/ArXiv show the same V/O-selective recovery profile when each serves as
-the forgotten prior domain?
+The paper uses Wiki as its primary prior-domain anchor. This script asks
+whether Law, Math, Patent, and ArXiv show the same V/O-selective recovery
+profile when each of them is the forgotten prior domain instead.
 
 Design: at the endpoint (PubMed-end), roll back V/O (or Q/K as the selectivity
 control) to each domain's own boundary checkpoint, and measure the PPL change
 on that anchor domain (and all others). "V/O-selective" = V/O rollback recovers
 the anchor domain while Q/K rollback does not.
 
-Protocol identical to paper/scripts/compute_vo_rollback_all_domains_v2.py and
-2026-07-10/compute_vo_rollback_orig_weights.py (same eval sets, ckpts, compute_ppl).
+Protocol identical to compute_vo_rollback_all_domains_v2.py and
+compute_vo_rollback_orig_weights.py (same eval sets, checkpoints, compute_ppl).
+Reported in Appendix J.1.
 Eval-only: no training, no new checkpoints; output = one JSON + log.
 """
 import sys, pathlib

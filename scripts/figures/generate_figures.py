@@ -1,15 +1,26 @@
 #!/usr/bin/env python3
-"""Generate 6 figures for v22 paper. Output: paper_v22/figures/*.pdf"""
+"""Generate the main-paper figures.
+
+Reads run outputs from $CPT_EXPERIMENTS_DIR and writes PDFs to
+$CPT_OUTPUT_DIR/figures/ (see cpt_env.py). Several panels expect specific runs
+to exist -- notably the freeze-timing runs used by Figure A1 -- so run the
+training scripts in scripts/train/ first.
+"""
+
+import sys
+import pathlib
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+import cpt_env
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-PAPER_DIR = ROOT / "paper_v22"
-FIG_DIR = PAPER_DIR / "figures"
-PHASE2 = ROOT / "phase2" / "experiments"
+EXPERIMENTS_DIR, OUTPUT_DIR = cpt_env.setup()
+FIG_DIR = OUTPUT_DIR / "figures"
+PHASE2 = EXPERIMENTS_DIR
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 mpl.rcParams.update({
