@@ -24,7 +24,7 @@ Not included: model checkpoints and raw corpora (both are large and reconstructi
 
 Two gaps worth stating plainly:
 
-- The **linear-probe and token-rank analyses in Appendix A** were run ad hoc and were not preserved as reusable scripts. Appendix A reports what they measured (probe accuracy at L13/L20/L29 before and after forgetting, and the median-rank shift of the correct token), but this repository does not reproduce them.
+- The **linear-probe and token-rank analyses in Appendix A** were run ad hoc and were not preserved as reusable scripts. Appendix A reports what they measured (probe accuracy at L13/L20/L29 before and after forgetting, and the median-rank shift of the correct token), but this repository does not reproduce them. The same applies to the **layer-band rollback conditions of Section 4.1** (L31 and middle-layer rollback) and the **per-component weight-change norms** behind `results/weight_delta_norms.json`: the numbers are reported (and the latter's aggregate is included under `results/`), but the one-off scripts that produced them were not preserved. Both are straightforward to re-derive from the boundary checkpoints — the rollback scripts show the checkpoint-loading pattern, and the weight-change norm is a Frobenius norm over each component's parameter difference — but we state plainly that the exact scripts are not here.
 - The **EWC scripts** (`scripts/ewc/`) resolve their Wiki anchor checkpoint by a literal run-directory name from our runs (`forgetting_end_pubmed_stress_layers32_seed42_...`). Point `--anchor-path` / `--ckpt-path` at your own run directory, or rename accordingly.
 
 ## Install
@@ -82,7 +82,7 @@ Then compare prior-domain (Wiki) perplexity at the PubMed endpoint in each run's
 | Paper | Result | Script |
 |---|---|---|
 | §4.1 | Hidden-vs-output drift ratio at L31 (5.17×) | `scripts/representation/extract_checkpoint_hidden_output.py` → `run_readout_vs_representation.py` |
-| §4.1 | L31 drift is largest but rolling it back does not recover Wiki | `scripts/rollback/` (layer-band conditions) |
+| §4.1 | L31 rollback does not recover Wiki | script not preserved (see the gaps note above) |
 | §4.2, Table 1 | V+O vs. MLP rollback, per domain | `scripts/rollback/compute_vo_rollback_all_domains_v2.py` |
 | §4.2, Table 2 | Q/K/V/O individual rollback | `scripts/rollback/compute_qk_rollback_all_domains.py`, `compute_vo_individual_rollback.py` |
 | §4.3 | V/O freeze, $-2.98 \pm 0.13$ Wiki PPL | `scripts/train/run_phase2_stress.sh` with `SMOLLM_FREEZE_PATTERN='(v_proj\|o_proj)'` |
@@ -151,4 +151,4 @@ The rollback and activation-patching analyses require no training — they load 
 
 ## License
 
-TODO — see `LICENSE`.
+MIT — see `LICENSE`.

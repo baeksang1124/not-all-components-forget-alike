@@ -15,7 +15,7 @@ recovery of the prior domain.
 | `qk_rollback_all_domains.json` | §4.2, Table 2 (Q-only, K-only rollback) | `scripts/rollback/compute_qk_rollback_all_domains.py` |
 | `vo_individual_rollback_all_domains.json` | §4.2, Table 2 (V-only, O-only rollback) | `scripts/rollback/compute_vo_individual_rollback.py` |
 | `rollback_3seed_stats.json` | §4.2 (3-seed aggregation, bootstrap CI) | aggregation over the three files above |
-| `weight_delta_norms.json` | §4.2 (per-component weight-change magnitude: V/O drifts *less* than Q/K) | `scripts/rollback/` |
+| `weight_delta_norms.json` | §4.2 (per-component weight-change magnitude: V/O drifts *less* than Q/K) | one-off script, not preserved (see main README, "gaps") |
 | `rollback_all_anchors.json` | App J.1 (per-domain anchor rollback, 5 anchors × V/O and Q/K) | `scripts/rollback/compute_rollback_all_anchors.py` |
 | `vo_rollback_orig_vs_wiki.json` | App J.2 (rollback to original pretrained weights vs. Wiki-end) | `scripts/rollback/compute_vo_rollback_orig_weights.py` |
 | `mlp_decomposed_rollback.json` | App K (gate/up/down decomposed rollback) | `scripts/rollback/compute_mlp_decomposed_rollback.py` |
