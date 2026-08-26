@@ -141,9 +141,9 @@ The rollback and activation-patching analyses require no training — they load 
 ## Citation
 
 ```bibtex
-@inproceedings{TODO2026notall,
+@inproceedings{baek2026notall,
   title     = {Not All Components Forget Alike: Component-Level Intervention Profiles in Continual Pretraining},
-  author    = {TODO},
+  author    = {Baek, Sangyeol and Lee, Suan},
   booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
   year      = {2026}
 }
