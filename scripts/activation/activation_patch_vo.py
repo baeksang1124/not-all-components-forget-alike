@@ -20,7 +20,7 @@ Layer range:
 - all / front (L0-L15) / back (L16-L30) / l31 / single int
 
 Usage:
-  CUDA_VISIBLE_DEVICES=1 conda run -n bsy_fin python activation_patch_vo.py \
+  CUDA_VISIBLE_DEVICES=0 python activation_patch_vo.py \
       --seed 42 --direction forward --component vo --layers all
 
 Outputs JSON to $CPT_OUTPUT_DIR/results/ (see cpt_env.py).

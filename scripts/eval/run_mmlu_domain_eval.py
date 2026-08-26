@@ -1,6 +1,6 @@
 """MMLU domain evaluation — baseline / V/O freeze × 3 seeds × 12 MMLU subsets.
 
-Addresses paper §4.6 reviewer feedback (lack of domain-specific downstream eval).
+Domain-matched downstream evaluation (paper Section 4.7, Appendix F).
 
 Usage:
   CUDA_VISIBLE_DEVICES=0 python run_mmlu_domain_eval.py --seeds 42

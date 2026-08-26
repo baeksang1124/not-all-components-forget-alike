@@ -1,4 +1,4 @@
-=== 1.7B 3-seed (shuffle ON) — 끝점 PubMed boundary, Wiki PPL ===
+=== 1.7B 3-seed (shuffle ON) -- endpoint (PubMed boundary), Wiki PPL ===
 
 seed  baseline    freeze        Δ    rel %
 --------------------------------------------

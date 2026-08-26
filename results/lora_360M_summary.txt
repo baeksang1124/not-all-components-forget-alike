@@ -1,0 +1,39 @@
+=== LoRA regime, SmolLM2-360M, 3 seeds (Appendix I) ===
+
+Setup: identical data, domain order, learning rate (5e-4), schedule and token
+budget as the main 360M experiments. LoRA adapters (r=16, alpha=32, dropout 0)
+on q/k/v/o. "Freezing" a component = not attaching its adapter, so the two
+freeze conditions train the same number of parameters (1,638,400 each).
+The MLP is never adapted in this regime.
+
+--- Endpoint Wiki PPL (after PubMed) ---
+
+seed   baseline   vo_freeze   qk_freeze     dVO      dQK
+----------------------------------------------------------
+  42     18.29       16.52       19.05    -1.77    +0.76
+   1     17.82       16.45       19.13    -1.38    +1.30
+   7     18.57       16.66       18.82    -1.92    +0.25
+----------------------------------------------------------
+  dVO mean +/- sd : -1.69 +/- 0.23
+  dQK mean +/- sd : +0.77 +/- 0.43
+
+dVO < 0 < dQK in every seed.
+
+--- Wiki forgetting (endpoint minus post-Wiki minimum) ---
+
+mode         seed42   seed1   seed7
+------------------------------------
+baseline      +7.03   +6.56   +7.31
+vo_freeze     +4.53   +4.45   +4.67
+qk_freeze     +7.72   +7.79   +7.49
+
+Ordering vo_freeze < baseline < qk_freeze holds in every seed; V/O protection
+reduces Wiki forgetting by about 35% (per-seed 32.2-36.1%), while Q/K freeze
+makes it worse.
+
+--- Caveat ---
+
+Because the MLP is not adapted in this regime, the smaller absolute effect
+relative to full fine-tuning (-1.69 vs -2.98) cannot be attributed to the
+adaptation regime alone; the MLP-not-adapting difference is confounded with it.
+The sign asymmetry, which is the claim being tested, is unaffected.
