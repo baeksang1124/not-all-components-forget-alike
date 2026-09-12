@@ -57,7 +57,7 @@ All six domains come from public HuggingFace datasets, streamed and truncated to
 Wiki -> Law -> Math -> Patent -> ArXiv -> PubMed
 ```
 
-Domain identifiers and their source datasets are defined in `src/phase2_domains.py`; that file is the authoritative description of the corpora. The swap-order control reverses the five domains after Wiki. No proprietary or licensed data is required.
+Domain identifiers and their source datasets are defined in `src/phase2_domains.py`; that file is the authoritative description of the corpora. The swap-order control used for the reported three-seed robustness check is `Wiki, Patent, Math, Law, ArXiv, PubMed` (see the corrections note at the end of this file). No proprietary or licensed data is required.
 
 ## Quick start
 
@@ -103,7 +103,7 @@ The rollback and activation scripts read domain-boundary checkpoints produced by
 
 ## Trainer environment variables
 
-The engine is configured entirely through `SMOLLM_*` variables; unset variables fall back to the paper's settings (AdamW, lr $5\times10^{-4}$, cosine schedule, batch 16, sequence length 1024, 15M tokens per domain).
+The engine is configured entirely through `SMOLLM_*` variables; unset variables fall back to the settings used for the reported runs (AdamW, lr $5\times10^{-4}$, a linear schedule with 100 warmup steps, sequence length 256, micro-batch 4 with gradient accumulation 2, 15M tokens per domain). Section 3 of the published paper states some of these values incorrectly; see the corrections note at the end of this file.
 
 | Variable | Purpose |
 |---|---|
@@ -152,3 +152,59 @@ The rollback and activation-patching analyses require no training — they load 
 ## License
 
 MIT — see `LICENSE`.
+
+## Corrections to the published paper
+
+*Added 2026-09-12.*
+
+While preparing follow-up work we cross-checked the paper against this repository and
+found that several descriptive statements do not match the runs that produced the
+reported numbers. **No result, table, or figure is affected** — every number we
+re-derived from the raw run outputs matched the published values. The issues below are
+in the descriptions.
+
+We have asked the EMNLP 2026 program chairs whether an omitted funding acknowledgment
+can still be added to the camera-ready. The corrections below are **not** part of that request; we are
+preparing them for the ACL Anthology revision process after publication. Until then this
+note is the authoritative description of what was actually run.
+
+### Section 3 (Setup)
+
+| Paper states | Actually used |
+|---|---|
+| cosine schedule | linear schedule, 100 warmup optimizer updates, restarted per domain |
+| batch 16 | micro-batch x gradient accumulation: 4x2 (SmolLM2-360M), 2x4 (SmolLM2-1.7B), 3x2 (OLMo-2-1B, Gemma3-1B) |
+| training sequence length 1024 | 256 |
+| 1k-3k held-out sequences per domain | 300 loaded per domain; the first 60 evaluation batches are scored |
+| evaluation sequence length 1024 | 256 |
+| stride 512 | no strided or sliding-window evaluation exists; perplexity is computed over independent padded sequences |
+| swap order `Wiki, PubMed, ArXiv, Patent, Math, Law` | the reported three-seed control used `Wiki, Patent, Math, Law, ArXiv, PubMed`. The order printed in the paper belongs to a separate single-seed exploratory run |
+
+The Wiki-only held-out split of 457 sequences, also stated in Section 3, is correct: that
+is the size of the split after the `min_token_ratio` filter.
+
+### Other reporting issues
+
+- **Table 2.** The means are perplexity differences from baseline, but the printed `±`
+  values are standard deviations of the absolute post-intervention perplexity across
+  seeds, not of the paired differences. They should not be read as the variability of
+  the reported differences. The direction and mean of every entry are unaffected.
+- **Section 4.7.** "the forgotten Wiki-end checkpoint" is inconsistent with the paper's
+  own definition, under which the Wiki-end checkpoint is the pre-forgetting state. The
+  checkpoint actually used for the probe analysis could not be verified from the
+  preserved artifacts (see the note on unpreserved scripts above).
+- **Limitations.** The statement that the component-targeted EWC variants are seed 42
+  only is incorrect: the V/O-targeted variant at lambda=50000 has three-seed results in
+  Appendix E.4. The Q/K- and MLP-targeted variants are seed 42 only.
+- **Limitations and Appendix M.** The wording implies that activation-patched models were
+  evaluated on downstream benchmarks. They were not. The MMLU-Medicine comparison uses
+  the baseline and the training-time V/O freeze checkpoints
+  (`scripts/eval/run_mmlu_domain_eval.py`); it says nothing about activation-patched
+  models.
+
+### What is unchanged
+
+The released code, result files, and checkpoints are unchanged. We did not alter any
+artifact to match the paper's text. The compute figures reported in the paper are not
+corrected here: they were computed as elapsed wall-clock time multiplied by the number
+of GPUs allocated, and we have not re-derived them under a single definition.
